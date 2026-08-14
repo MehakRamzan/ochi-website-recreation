@@ -1,35 +1,34 @@
 import { motion } from "framer-motion";
-import React from "react";
 import { FaArrowUpLong } from "react-icons/fa6";
 
 
 function Landing() {
 
   return (
-    <div data-scroll data-scroll-speed = "-.3"  className="w-full h-screen bg-zinc-900 border-t2 ">
-      <div className="textstructure px-20 py-[8vh] ">
+    <main data-scroll data-scroll-speed="-.3" className="flex min-h-[calc(100svh-92px)] w-full flex-col bg-zinc-900">
+      <div className="px-5 pb-14 pt-[10vh] sm:px-8 lg:px-20 lg:py-[8vh]">
         {["We Create", "Eyes Opening", "Presentations"].map((item, index) => {
           return (
-            <div className="w-fit flex">
+            <div className="flex w-fit max-w-full items-center" key={item}>
               {index === 1 && (
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={{ width: "9vw" }}
+                  animate={{ width: "clamp(3.4rem, 9vw, 9rem)" }}
                   transition={{ ease: [0.87, 0, 0.13, 1] , duration: 1}}
-                  className="w-[8vw] h-[5.7vw]  relative top-[1.1vw] rounded-md mr-[1vw]  "
+                  className="relative mr-2 h-[clamp(2.4rem,5.7vw,5.7rem)] shrink-0 overflow-hidden rounded-md sm:mr-[1vw]"
                 >
                   {" "}
                   <img
-                    className="rounded-md mt-1"
+                    className="h-full w-full object-cover"
                     src="https://ochi.design/wp-content/uploads/2022/04/content-image01.jpg"
-                    alt=""
+                    alt="Ochi presentation project preview"
                   />{" "}
                 </motion.div>
               )}
 
               <div className="masker overflow-hidden ">
                 <h1
-                  className=" flex items-center h-full text-[9vw] uppercase leading-[7vw]"
+                  className="flex h-full items-center whitespace-nowrap text-[clamp(3.25rem,9vw,9rem)] uppercase leading-[0.78]"
                   style={{ fontFamily: "Test Founders Gtsk X-Cond SmB" }}
                 >
                   {item}
@@ -39,28 +38,28 @@ function Landing() {
           );
         })}
       </div>
-      <div className="border-t-[1px] border-zinc-800  mt-20 px-20 py-10 flex justify-between align-middle">
+      <div className="mt-auto flex flex-col gap-5 border-t border-zinc-800 px-5 py-6 sm:px-8 md:flex-row md:flex-wrap md:items-center md:justify-between lg:px-20 lg:py-10">
         {[
           "For Public and Private Companies",
           "From the first pitch to IPO",
-        ].map((item, index) => (
-          <p className="text-md font-light tracking-tight leading-none">
+        ].map((item) => (
+          <p key={item} className="text-base font-light leading-snug tracking-tight">
             {item}
           </p>
         ))}
 
-        <div className="start flex items-center gap-5 -mt-1 ">
-          <div className="px-5 py-2 border-[1px] rounded-full border-zinc-500 font-light uppercase text-md ">
+        <a href="#contact" className="flex w-fit items-center gap-3 md:gap-5">
+          <span className="flex min-h-11 items-center rounded-full border border-zinc-500 px-5 py-2 text-sm font-light uppercase transition-colors hover:bg-white hover:text-zinc-900">
             Start the project{" "}
-          </div>
-          <div className=" px-5 py-5 w-3 h-3 rounded-full flex items-center justify-center border-[2px] border-zinc-500 ">
+          </span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-500">
             <span className="rotate-[45deg]">
               <FaArrowUpLong />
             </span>
-          </div>
-        </div>
+          </span>
+        </a>
       </div>
-    </div>
+    </main>
   );
 }
 

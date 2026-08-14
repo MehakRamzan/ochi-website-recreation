@@ -1,36 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+* { box-sizing: border-box; }
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #18181b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #cdea68;
+  outline-offset: 4px;
+}
 @font-face {
     font-family: 'Test Founders Gtsk X-Cond SmB';
-    src: url('/FoundersGrotesk-Semibold (1).ttf') format('woff2'),
-         url('/FoundersGrotesk-Semibold (1).ttf.') format('woff');
+    src: url('/FoundersGrotesk-Semibold (1).ttf') format('truetype');
     font-weight: 600;
     font-style: normal;
   }
 
-  html.has-scroll-smooth {
-     overflow: hidden;
-   }
-   
-   html.has-scroll-dragging {
-     user-select: none;
-   }
-   
-   .has-scroll-smooth body {
-     overflow: hidden;
-   }
-   
-   [data-scroll-container] {
-     min-height: 100vh;
-   }
-   
-   [data-scroll-direction="horizontal"] [data-scroll-container] {
-     white-space: nowrap;
-     height: 100vh;
-     display: inline-block;
-   }
-   
-   [data-scroll-section] {
-     position: relative;
-   }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

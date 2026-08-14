@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Power4 } from "gsap";
 
 function Feature() {
@@ -25,22 +25,22 @@ function Feature() {
   };
 
   return (
-    <div className="w-full py-10 bg-zinc-900">
-      <div className="px-20 py-20 border-b-[1px] pb-10 border-zinc-700">
-        <h1 className='text-7xl font-["Neue_Montreal"] tracking-tight'>
+    <section id="our-work" className="w-full bg-zinc-900 py-10">
+      <div className="border-b border-zinc-700 px-5 py-12 sm:px-8 lg:px-20 lg:py-20 lg:pb-10">
+        <h2 className='text-4xl tracking-tight sm:text-5xl lg:text-7xl'>
           Featured Projects
-        </h1>
+        </h2>
       </div>
-      <div className="px-20">
-        <div className="cards w-full flex gap-10 mt-10">
+      <div className="px-5 sm:px-8 lg:px-20">
+        <div className="mt-8 grid w-full grid-cols-1 gap-8 md:grid-cols-2 lg:mt-10 lg:gap-10">
           <div
             onMouseEnter={handleMouseEnterCard1}
             onMouseLeave={handleMouseLeaveCard1}
-            className="card-container w-1/2 h-[75vh] relative"
+            className="card-container group relative aspect-[4/3] w-full"
           >
             {isHoveringCard1 && (
               <h1
-                className="text-[#CDEA68] absolute flex left-full text-8xl z-50 -translate-x-1/2 top-1/2 -translate-y-1/2 leading-none"
+                className="absolute left-full top-1/2 z-50 hidden -translate-x-1/2 -translate-y-1/2 text-8xl leading-none text-[#CDEA68] md:flex"
                 style={{ fontFamily: "Test Founders Gtsk X-Cond SmB" }}
               >
                 {"FYDE".split("").map((item, index) => (
@@ -59,22 +59,19 @@ function Feature() {
             <div className="card w-full h-full rounded-xl overflow-hidden">
               <img
                 src="https://ochi.design/wp-content/uploads/2023/10/Fyde_Illustration_Crypto_2-663x551.png"
-                alt=""
-                className="h-full w-full bg-cover"
+                alt="Fyde presentation project"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
-          </div>
-          <div className="headings absolute">
-            <h1 className=""></h1>
           </div>
           <div
             onMouseEnter={handleMouseEnterCard2}
             onMouseLeave={handleMouseLeaveCard2}
-            className="card-container w-1/2 h-[75vh] relative"
+            className="card-container group relative aspect-[4/3] w-full"
           >
             {isHoveringCard2 && (
               <h1
-                className="text-[#CDEA68] absolute overflow-hidden mr-10 right-full flex text-8xl z-50 translate-x-1/2 top-1/2 -translate-y-1/2 leading-none"
+                className="absolute right-full top-1/2 z-50 mr-10 hidden translate-x-1/2 -translate-y-1/2 overflow-hidden text-8xl leading-none text-[#CDEA68] md:flex"
                 style={{ fontFamily: "Test Founders Gtsk X-Cond SmB" }}
               >
                 {"VISE".split("").map((item, index) => (
@@ -93,14 +90,14 @@ function Feature() {
             <div className="card w-full h-full rounded-xl overflow-hidden">
               <img
                 src="https://ochi.design/wp-content/uploads/2022/09/Vise_front2-663x551.jpg"
-                alt=""
-                className="h-full w-full bg-cover"
+                alt="Vise presentation project"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

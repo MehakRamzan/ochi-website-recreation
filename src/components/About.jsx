@@ -1,20 +1,21 @@
-import React from 'react'
-
 function About() {
   return (
-    <div className='w-full p-20 bg-[#CDEA68] rounded-tl-3xl rounded-tr-3xl  '>
-      <h1 className=' text-black font-["Neue_Montreal"]  text-[4vw] leading-[4vw] tracking-tight' >Ochi is a strategic partner for fast-grow­ing tech businesses that need to raise funds, sell prod­ucts, ex­plain com­plex ideas, and hire great peo­ple.</h1>
-        <div className='w-full border-t-[1px] border-[#a1b582] mt-20 pt-10 flex justify-between '>
-            <div className='w-1/2 ' >
-            <h1 className='text-6xl pt-5 text-black' >Our approach:</h1>
-            <button className='px-6 py-4 bg-zinc-900 rounded-full text-white mt-7 flex gap-10 items-center text-[1vw] uppercase '>Read More
-                <div className="w-3 h-3 bg-zinc-100 rounded-full "></div>
-            </button>
-            </div>
-            <div className="w-1/2 h-[70vh] bg-[#accd34] rounded-3xl"></div>
-        </div>    
-    </div>
-  )
+    <section id="about-us" className="w-full rounded-t-3xl bg-[#CDEA68] px-5 py-14 sm:px-8 lg:p-20">
+      <h2 className="max-w-7xl text-[clamp(2rem,4vw,4rem)] leading-[1.05] tracking-tight text-black">
+        Ochi is a strategic partner for fast-growing tech businesses that need to raise funds, sell products, explain complex ideas, and hire great people.
+      </h2>
+      <div className="mt-12 flex w-full flex-col gap-10 border-t border-[#a1b582] pt-8 md:mt-20 md:flex-row md:justify-between md:pt-10">
+        <div className="md:w-1/2">
+          <h3 className="pt-2 text-4xl text-black sm:text-5xl lg:pt-5 lg:text-6xl">Our approach:</h3>
+          <button className="mt-7 flex min-h-12 items-center gap-8 rounded-full bg-zinc-900 px-6 py-3 text-sm uppercase text-white transition-opacity hover:opacity-85 sm:gap-10">
+            Read More
+            <span className="h-3 w-3 rounded-full bg-zinc-100" />
+          </button>
+        </div>
+        <div className="aspect-[4/3] w-full rounded-3xl bg-[#accd34] md:w-1/2" />
+      </div>
+    </section>
+  );
 }
 
-export default About
+export default About;
